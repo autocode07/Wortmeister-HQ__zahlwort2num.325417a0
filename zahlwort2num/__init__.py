@@ -91,6 +91,8 @@ class ZahlConverter:
         split_ = number.split(self.SCALES[self.MAX_SC - idx - 1])
 
         if len(split_) > 1:
+            return self.ordWithBN(number, idx + 1)
+        else:
             sp0 = split_[0].strip()
             sp1 = split_[1].strip()
 
@@ -101,8 +103,6 @@ class ZahlConverter:
 
             return self.convOrd(sp0) * 10 ** ((self.MAX_SC - idx + 1) * 3) + self.ordWithBN(sp1, idx + 1)
             # TODO: eine + trailing
-        else:
-            return self.ordWithBN(number, idx + 1)
 
 
     def ordBn(self, number):
