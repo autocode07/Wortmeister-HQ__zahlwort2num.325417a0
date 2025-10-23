@@ -49,6 +49,36 @@ class ZahlConverter:
     SCALES = ['million', 'milliarde', 'billion', 'billiarde', 'trillion', 'trilliarde', 'quadrillion', 'quadrilliarde']
     MAX_SC = len(SCALES)
 
+    def __init__(self, number):
+        self.convt2 = lambda number: self.mult(number, 'tausend', 1000, self.convh2)
+        self.convh2 = lambda number: self.mult(number, 'hundert', 100, self.convu2)
+        self.convu2 = lambda number: self.mult(number, 'und', 1, lambda word: self.CONST_NUMS[word])
+
+        self.number = number
+
+    # ---- BIG NUMS
+    def ordWithBN(self, number, idx):
+        # TODO Mlionste etc
+
+        if len(number.split(' ')) == 1 or (idx > self.MAX_SC - 1):
+            return self.convOrd(number)
+
+        split_ = number.split(self.SCALES[self.MAX_SC - idx - 1])
+
+        if len(split_) > 1:
+            sp0 = split_[0].strip()
+            sp1 = split_[1].strip()
+
+            if split_[1].startswith('en'):
+                sp1 = split_[1][3::]
+            elif split_[1].startswith('n'):
+                sp1 = split_[1][2::]
+
+            return self.convOrd(sp0) * 10 ** ((self.MAX_SC - idx + 1) * 3) + self.ordWithBN(sp1, idx + 1)
+            # TODO: eine + trailing
+        else:
+            return self.ordWithBN(number, idx + 1)
+
 
     def mult(self, number, splitter, factor, fun):
         spliter = number.split(splitter)
@@ -81,33 +111,6 @@ class ZahlConverter:
         else:
             return self.convt2(number)
 
-    # ---- BIG NUMS
-    def ordWithBN(self, number, idx):
-        # TODO Mlionste etc
-
-        if len(number.split(' ')) == 1 or (idx > self.MAX_SC - 1):
-            return self.convOrd(number)
-
-        split_ = number.split(self.SCALES[self.MAX_SC - idx - 1])
-
-        if len(split_) > 1:
-            sp0 = split_[0].strip()
-            sp1 = split_[1].strip()
-
-            if split_[1].startswith('en'):
-                sp1 = split_[1][3::]
-            elif split_[1].startswith('n'):
-                sp1 = split_[1][2::]
-
-            return self.convOrd(sp0) * 10 ** ((self.MAX_SC - idx + 1) * 3) + self.ordWithBN(sp1, idx + 1)
-            # TODO: eine + trailing
-        else:
-            return self.ordWithBN(number, idx + 1)
-
-
-    def ordBn(self, number):
-        return self.ordWithBN(number, 0)
-
 
     def convert(self):
         number = self.trimmedText()
@@ -123,15 +126,12 @@ class ZahlConverter:
         else:
             return self.ordBn(number)
 
+
+    def ordBn(self, number):
+        return self.ordWithBN(number, 0)
+
     def trimmedText(self):
         return self.number.lower().strip()
-
-    def __init__(self, number):
-        self.convt2 = lambda number: self.mult(number, 'tausend', 1000, self.convh2)
-        self.convh2 = lambda number: self.mult(number, 'hundert', 100, self.convu2)
-        self.convu2 = lambda number: self.mult(number, 'und', 1, lambda word: self.CONST_NUMS[word])
-
-        self.number = number
 
 def convert(number):
     c = ZahlConverter(number)
