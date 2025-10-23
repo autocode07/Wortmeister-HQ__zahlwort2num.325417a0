@@ -88,7 +88,7 @@ class ZahlConverter:
         if len(number.split(' ')) == 1 or (idx > self.MAX_SC - 1):
             return self.convOrd(number)
 
-        split_ = number.split(self.SCALES[self.MAX_SC - idx - 1])
+        split_ = number.split(self.SCALES[idx - self.MAX_SC - 1])
 
         if len(split_) > 1:
             sp0 = split_[0].strip()
@@ -99,7 +99,7 @@ class ZahlConverter:
             elif split_[1].startswith('n'):
                 sp1 = split_[1][2::]
 
-            return self.convOrd(sp0) * 10 ** ((self.MAX_SC - idx + 1) * 3) + self.ordWithBN(sp1, idx + 1)
+            return 10 ** (3 * (idx - self.MAX_SC + 1)) * self.convOrd(sp0) + self.ordWithBN(sp1, idx + 1)
             # TODO: eine + trailing
         else:
             return self.ordWithBN(number, idx + 1)
