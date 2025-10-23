@@ -83,26 +83,14 @@ class ZahlConverter:
 
     # ---- BIG NUMS
     def ordWithBN(self, number, idx):
-        # TODO Mlionste etc
-
-        if len(number.split(' ')) == 1 or (idx > self.MAX_SC - 1):
+        """TODO: Implement this function"""
+        if idx >= self.MAX_SC:
             return self.convOrd(number)
-
-        split_ = number.split(self.SCALES[self.MAX_SC - idx - 1])
-
-        if len(split_) > 1:
-            sp0 = split_[0].strip()
-            sp1 = split_[1].strip()
-
-            if split_[1].startswith('en'):
-                sp1 = split_[1][3::]
-            elif split_[1].startswith('n'):
-                sp1 = split_[1][2::]
-
-            return self.convOrd(sp0) * 10 ** ((self.MAX_SC - idx + 1) * 3) + self.ordWithBN(sp1, idx + 1)
-            # TODO: eine + trailing
-        else:
-            return self.ordWithBN(number, idx + 1)
+    
+        scale = self.SCALES[idx]
+        factor = 1000000 * (1000 ** idx)  # million=10^6, milliarde=10^9, billion=10^12, etc.
+    
+        return self.mult(number, scale, factor, lambda x: self.ordWithBN(x, idx + 1))
 
 
     def ordBn(self, number):
