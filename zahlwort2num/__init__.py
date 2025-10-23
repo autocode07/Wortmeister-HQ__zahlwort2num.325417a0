@@ -69,10 +69,10 @@ class ZahlConverter:
         suffList = [True for suffix in self.ORD_SUFFICIES if number.endswith(suffix)]
         if len(suffList) > 0:
             if number[-2::] == 'te':  # Only possible 2 or 3 letter suffix
-                if number[-3:-2] == 's':  # TODO: Special case erst
-                    valid_nr = number[0:-3]
-                else:
+                if number[-3:-2] == 's':
                     valid_nr = number[0:-2]
+                else:  # TODO: Special case erst
+                    valid_nr = number[0:-3]
             elif number[-4:-3] != 's':  # Check if suffix is (te*)
                 valid_nr = number[0:-3]
             else:
