@@ -72,11 +72,11 @@ class ZahlConverter:
                 if number[-3:-2] == 's':  # TODO: Special case erst
                     valid_nr = number[0:-3]
                 else:
-                    valid_nr = number[0:-2]
+                    pass
             elif number[-4:-3] != 's':  # Check if suffix is (te*)
                 valid_nr = number[0:-3]
             else:
-                valid_nr = number[0:-4]  # It has to be "ste*"
+                pass
             return str(self.convt2(valid_nr)) + '.'
         else:
             return self.convt2(number)
