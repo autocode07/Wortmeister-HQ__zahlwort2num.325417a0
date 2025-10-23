@@ -51,16 +51,25 @@ class ZahlConverter:
 
 
     def mult(self, number, splitter, factor, fun):
-        spliter = number.split(splitter)
-        lenSplt = len(spliter)
-        if lenSplt == 2:
-            if splitter != 'und' and not spliter[0]:
-              return factor +  fun(spliter[1])
-            return fun(spliter[0]) * factor + fun(spliter[1])
-        elif lenSplt == 1:
-            return fun(spliter[0])
+        """TODO: Implement this function"""
+        if splitter in number:
+            parts = number.split(splitter, 1)
+            left_part = parts[0].strip()
+            right_part = parts[1].strip() if len(parts) > 1 else ''
+        
+            if splitter == 'und':
+                # For "und" (and), we add the parts (e.g., "einundzwanzig" = 1 + 20 = 21)
+                left_val = fun(left_part) if left_part else 0
+                right_val = fun(right_part) if right_part else 0
+                return left_val + right_val
+            else:
+                # For "tausend", "hundert" etc., multiply left by factor and add right
+                left_val = fun(left_part) if left_part else 1
+                right_val = fun(right_part) if right_part else 0
+                return left_val * factor + right_val
         else:
-            raise ArgumentError('Given input cannot be properly parsed. Please double check if it has proper structure.')
+            # No splitter found, just process the whole number
+            return fun(number)
 
 
     def convOrd(self, number):
