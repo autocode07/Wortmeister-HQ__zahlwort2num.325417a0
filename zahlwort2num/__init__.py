@@ -99,7 +99,7 @@ class ZahlConverter:
             elif split_[1].startswith('n'):
                 sp1 = split_[1][2::]
 
-            return self.convOrd(sp0) * 10 ** ((self.MAX_SC - idx + 1) * 3) + self.ordWithBN(sp1, idx + 1)
+            return self.convOrd(sp0) + self.ordWithBN(sp1, idx + 1)
             # TODO: eine + trailing
         else:
             return self.ordWithBN(number, idx + 1)
